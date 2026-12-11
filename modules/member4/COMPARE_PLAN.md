@@ -64,5 +64,6 @@ Use the supplied accessibility evaluation form as a starting structure, adding r
 
 ## Status
 
-- Day 1: implementation and initial checks recorded in `DEVELOPMENT_LOG.md`.
-- Pending: teammate interface agreements, remote issue review, browser/manual accessibility evaluation, remote push and later-day work.
+- Day 1: completed and pushed as `ec6ae96` to `origin/feature/compare-page`.
+- Day 2 implementation: comparison table, missing-data handling and browser regression checks completed; see `DEVELOPMENT_LOG.md`.
+- Pending: WAVE and screen-reader evaluation, broader manual checks, teammate interface agreements, remote issue review and later-day work.

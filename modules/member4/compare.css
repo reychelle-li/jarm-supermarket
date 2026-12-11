@@ -22,3 +22,14 @@
 .compare-page a { color: var(--jarm-green); }
 .compare-page .compare-notice { padding: 1rem; margin-block: 1.5rem; border-left: 4px solid var(--jarm-green); background: var(--jarm-light); }
 @media (max-width: 45rem) { .compare-slots { grid-template-columns: 1fr; } }
+
+/* Preserve native table semantics and contain wide comparisons within this area. */
+.compare-table-scroll { max-width: 100%; overflow-x: auto; margin-top: 1rem; }
+.compare-table { width: 100%; min-width: 38rem; border-collapse: collapse; }
+.compare-table caption { text-align: left; font-weight: bold; padding: 0.75rem; }
+.compare-table th, .compare-table td { padding: 0.75rem; border: 1px solid var(--border); text-align: left; vertical-align: top; overflow-wrap: anywhere; }
+.compare-table thead th { color: var(--surface); background: var(--jarm-green); }
+.compare-table tbody th { color: var(--jarm-dark); background: var(--jarm-light); }
+.compare-table th { min-width: 9rem; }
+.compare-table td { min-width: 12rem; }
+.compare-page #nutrition-warning:not([hidden]) { margin-block: 1rem; font-weight: bold; }

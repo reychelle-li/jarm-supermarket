@@ -4,7 +4,7 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' https://cdnjs.cloudflare.com; font-src 'self' https://cdnjs.cloudflare.com; img-src 'self'; connect-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self';">
-    <meta name="description" content="Choose products to compare at JARM Supermarket.">
+    <meta name="description" content="Compare product prices, pack sizes, allergens, dietary information and nutrition at JARM Supermarket.">
     <title>Compare Products | JARM Supermarket</title>
     <link rel="stylesheet" href="../../assets/css/global.css">
     <link rel="stylesheet" href="compare.css">
@@ -35,6 +35,19 @@
             <h2 id="selected-heading">Selected products</h2>
             <p id="selection-empty">No products selected.</p>
             <ul id="selected-products" hidden></ul>
+        </section>
+        <section id="comparison-results" aria-labelledby="comparison-heading" hidden>
+            <h2 id="comparison-heading">Product comparison</h2>
+            <p id="comparison-guidance">Prices are per pack, so a lower price does not necessarily mean better value. Nutrition values use the basis shown for each product.</p>
+            <p id="nutrition-warning" hidden></p>
+            <p id="table-scroll-help">On smaller screens, scroll the table sideways to see every product. With a keyboard, focus the table area and use the arrow keys.</p>
+            <div class="compare-table-scroll" role="region" aria-label="Product comparison table" aria-describedby="table-scroll-help" tabindex="0">
+                <table class="compare-table" aria-describedby="comparison-guidance nutrition-warning">
+                    <caption>Selected products: price, pack size, dietary information and nutrition</caption>
+                    <thead id="comparison-head"></thead>
+                    <tbody id="comparison-body"></tbody>
+                </table>
+            </div>
         </section>
         <p class="compare-notice">This supermarket prototype uses sample product information. Always check actual product packaging for ingredients, allergens and dietary suitability.</p>
         <a href="../member2/catalogue.html">Browse the product catalogue</a>
