@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html lang="en-GB">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' https://cdnjs.cloudflare.com; font-src 'self' https://cdnjs.cloudflare.com; img-src 'self'; connect-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self';">
+    <meta name="description" content="Choose products to compare at JARM Supermarket.">
+    <title>Compare Products | JARM Supermarket</title>
+    <link rel="stylesheet" href="../../assets/css/global.css">
+    <link rel="stylesheet" href="compare.css">
+    <script src="../../assets/js/shared_main.js" defer></script>
+    <script src="compare.js" defer></script>
+</head>
+<body>
+    <a class="compare-skip-link" href="#main-content">Skip to product comparison</a>
+    <div id="header"></div>
+    <main id="main-content" class="site-container page-content compare-page" tabindex="-1">
+        <h1>Compare products</h1>
+        <p>Choose two or three products. Check pack sizes and nutrition measurement bases when comparing.</p>
+        <noscript><p>Enable JavaScript to select products. You can also <a href="../member2/catalogue.html">browse the catalogue</a>.</p></noscript>
+        <section aria-labelledby="selection-heading">
+            <h2 id="selection-heading">Choose your products</h2>
+            <p id="selection-help">Choose a different product in each slot. Product 3 is optional. Choose “Select a product” to empty a slot.</p>
+            <fieldset id="product-selectors" aria-describedby="selection-help" disabled>
+                <legend>Products to compare</legend>
+                <div class="compare-slots">
+                    <div><label for="product-1">Product 1</label><select id="product-1"><option value="">Select a product</option></select></div>
+                    <div><label for="product-2">Product 2</label><select id="product-2"><option value="">Select a product</option></select></div>
+                    <div><label for="product-3">Product 3 (optional)</label><select id="product-3"><option value="">Select a product</option></select></div>
+                </div>
+            </fieldset>
+            <p id="compare-status" role="status" aria-atomic="true">Loading products…</p>
+        </section>
+        <section aria-labelledby="selected-heading">
+            <h2 id="selected-heading">Selected products</h2>
+            <p id="selection-empty">No products selected.</p>
+            <ul id="selected-products" hidden></ul>
+        </section>
+        <p class="compare-notice">This supermarket prototype uses sample product information. Always check actual product packaging for ingredients, allergens and dietary suitability.</p>
+        <a href="../member2/catalogue.html">Browse the product catalogue</a>
+    </main>
+    <div id="footer"></div>
+</body>
+</html>
