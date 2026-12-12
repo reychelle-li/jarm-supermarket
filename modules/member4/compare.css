@@ -1,0 +1,67 @@
+.compare-skip-link {
+    position: absolute;
+    top: -10rem;
+    left: 1rem;
+    padding: 0.75rem;
+    background: var(--surface);
+    color: var(--jarm-green);
+    z-index: 10;
+}
+.compare-skip-link:focus { top: 1rem; }
+.compare-page :focus-visible, .compare-skip-link:focus {
+    outline: 3px solid var(--focus);
+    outline-offset: 3px;
+}
+.compare-page section { margin-block: 2rem; }
+.compare-page h2 { color: var(--jarm-dark); line-height: 1.3; }
+.compare-page fieldset { margin: 1rem 0; border: 1px solid var(--border); padding: 1rem; min-width: 0; }
+.compare-slots { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 1rem; }
+.compare-slots > div { min-width: 0; }
+.compare-slots label { display: block; margin-bottom: 0.5rem; font-weight: bold; }
+.compare-slots select { width: 100%; min-height: 2.75rem; padding: 0.5rem; font: inherit; color: var(--text); background: var(--surface); border: 1px solid var(--jarm-dark); border-radius: 0.25rem; }
+.compare-page a { color: var(--jarm-green); }
+.compare-page .compare-notice { padding: 1rem; margin-block: 1.5rem; border-left: 4px solid var(--jarm-green); background: var(--jarm-light); }
+@media (max-width: 45rem) { .compare-slots { grid-template-columns: 1fr; } }
+
+/* Preserve native table semantics and contain wide comparisons within this area. */
+.compare-table-scroll { max-width: 100%; overflow-x: auto; margin-top: 1rem; }
+.compare-table { width: 100%; min-width: 38rem; border-collapse: collapse; }
+.compare-table caption { text-align: left; font-weight: bold; padding: 0.75rem; }
+.compare-table th, .compare-table td { padding: 0.75rem; border: 1px solid var(--border); text-align: left; vertical-align: top; overflow-wrap: anywhere; }
+.compare-table thead th { color: var(--surface); background: var(--jarm-green); }
+.compare-table tbody th { color: var(--jarm-dark); background: var(--jarm-light); }
+.compare-table th { min-width: 9rem; }
+.compare-table td { min-width: 12rem; }
+.compare-page #nutrition-warning:not([hidden]) { margin-block: 1rem; font-weight: bold; }
+
+/* Keep removal targets readable and reachable when text is enlarged. */
+#selected-products { padding-inline-start: 1.5rem; }
+#selected-products li { margin-block: 0.75rem; }
+#selected-products li > span { overflow-wrap: anywhere; }
+.compare-page button {
+    min-height: 2.75rem;
+    min-width: 2.75rem;
+    max-width: 100%;
+    padding: 0.5rem 0.75rem;
+    border: 2px solid var(--jarm-green);
+    border-radius: 0.25rem;
+    background: var(--surface);
+    color: var(--jarm-green);
+    font: inherit;
+    font-weight: bold;
+    overflow-wrap: anywhere;
+    cursor: pointer;
+}
+#selected-products button { margin-inline-start: 0.75rem; }
+.compare-page button:hover { background: var(--jarm-light); }
+/* Row labels remain available while product columns scroll sideways. */
+.compare-table tbody th, .compare-table thead th:first-child {
+    position: sticky;
+    left: 0;
+    z-index: 1;
+}
+@media (max-width: 45rem) {
+    #selected-products button { display: block; margin: 0.5rem 0 0; }
+    /* Enlarged labels must not cover all values in a narrow table viewport. */
+    .compare-table tbody th, .compare-table thead th:first-child { position: static; }
+}
