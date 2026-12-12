@@ -64,6 +64,60 @@ const products = JSON.parse(fs.readFileSync(path.join(root, 'assets/data/product
  assert.equal(await page.locator('#comparison-body tr').count(),0);
  assert.equal(await page.locator('#product-3 option[value=P002]').isDisabled(),false);
  console.log('PASS: 0/1/2/3 selections, 17 scoped rows, GBP/zero/allergen/certification values, mixed bases, duplicate prevention/release, table clearing, keyboard focus and skip link.');
+ // Removal/reset must preserve slot identity and recover focus after buttons disappear.
+ await select(2,'P002');await select(3,'P009');
+ const remove=name=>page.getByRole('button',{name:`Remove ${name} from comparison`,exact:true});
+ await remove('Bananas').focus();await page.keyboard.press('Enter');
+ assert.equal(await page.locator('#product-2').inputValue(),'');
+ assert.equal(await page.locator('#product-2').evaluate(el=>el===document.activeElement),true);
+ assert.equal(await page.locator('#comparison-head th').count(),3);
+ assert.match(await page.locator('#compare-status').textContent(),/Bananas removed.*Comparing 2/);
+ await remove('Red Apples').focus();await page.keyboard.press('Space');
+ assert.equal(await page.locator('#product-1').evaluate(el=>el===document.activeElement),true);
+ assert.equal(await page.locator('#comparison-results').isVisible(),false);
+ assert.equal(await page.locator('#selected-products button').count(),1);
+ await remove('Unsweetened Oat Drink').click();
+ assert.equal(await page.locator('#product-3').evaluate(el=>el===document.activeElement),true);
+ assert.equal(await page.locator('#clear-comparison').isVisible(),false);
+ assert.equal(await page.locator('#selection-empty').isVisible(),true);
+ assert.match(await page.locator('#compare-status').textContent(),/removed.*Choose 2 more/);
+ await select(2,'P002');await select(3,'P009');
+ await page.locator('#clear-comparison').focus();await page.keyboard.press('Space');
+ assert.deepEqual(await page.locator('#product-selectors select').evaluateAll(els=>els.map(el=>el.value)),['','','']);
+ assert.equal(await page.locator('#product-1').evaluate(el=>el===document.activeElement),true);
+ assert.match(await page.locator('#compare-status').textContent(),/All products cleared/);
+ assert.equal(await page.locator('#comparison-body tr').count(),0);
+ assert.equal(await page.locator('#product-1 option[value=P002]').isDisabled(),false);
+ await page.keyboard.press('Tab');
+ assert.equal(await page.locator('#product-2').evaluate(el=>el===document.activeElement),true);
+ await select(1,'P001');await select(2,'P002');await select(3,'P009');
+ for (const width of [1280,768,320]) {
+  await page.setViewportSize({width,height:800});
+  for (const fontSize of ['100%','200%']) {
+   await page.locator('html').evaluate((el,size)=>el.style.fontSize=size,fontSize);
+   assert.equal(await page.locator('main').evaluate(el=>el.scrollWidth<=el.clientWidth),true,`${width}px / ${fontSize} overflow`);
+   const button=remove('Bananas');
+   assert.equal(await button.evaluate(el=>el.getBoundingClientRect().height>=44),true);
+   const scroll=page.locator('.compare-table-scroll');
+   await scroll.evaluate(el=>el.scrollLeft=el.scrollWidth);
+   const readable=await page.locator('#comparison-body tr').first().evaluate(row=>{
+    const scroll=row.closest('.compare-table-scroll').getBoundingClientRect();
+    const value=row.lastElementChild.getBoundingClientRect();
+    const x=Math.min(value.right,scroll.right)-5;
+    row.scrollIntoView({block:'center'});
+    const rect=row.lastElementChild.getBoundingClientRect();
+    return document.elementFromPoint(x,rect.top+rect.height/2)===row.lastElementChild;
+   });
+   assert.equal(readable,true,`${width}px / ${fontSize}: sticky label obscures last product`);
+  }
+ }
+ await page.locator('html').evaluate(el=>el.style.fontSize='100%');
+ await page.setViewportSize({width:320,height:800});
+ await page.locator('.compare-table-scroll').evaluate(el=>el.scrollLeft=0);
+ if (process.env.COMPARE_MOBILE_SCREENSHOT) await page.locator('main').screenshot({path:process.env.COMPARE_MOBILE_SCREENSHOT});
+ await page.setViewportSize({width:1280,height:800});
+ console.log('PASS: removal from each slot, Enter/Space activation, clear-all, focus recovery, no keyboard trap, 44px buttons, 320/768/1280px layouts at 100%/200% root text size and unobscured product cells.');
+
  fixture=[{id:'A',name:'<img src=x onerror=alert(1)>'},{id:'B',name:'Missing facts',nutrition:{saltG:0,sugarsG:-1},inStock:false,religiousCertifications:{halal:false}}];
  await load();await select(1,'A');await select(2,'B');
  assert.equal(await cell('Price per pack',0),'Not specified');
@@ -76,7 +130,7 @@ const products = JSON.parse(fs.readFileSync(path.join(root, 'assets/data/product
  assert.equal(await cell('Of which sugars (g)',1),'Not specified');
  assert.equal(await page.locator('#comparison-head img').count(),0);
  assert.equal(await page.locator('#nutrition-warning').isVisible(),true);
- fixture=products;failure='http';await load();assert.equal(await page.locator('#product-selectors').evaluate(el=>el.disabled),true);
+ fixture=products;failure='http';await load();assert.equal(await page.locator('#clear-comparison').isVisible(),false);assert.equal(await page.locator('#product-selectors').evaluate(el=>el.disabled),true);
  failure='json';await load();assert.match(await page.locator('#compare-status').textContent(),/could not be loaded/);
  failure=null;fixture=[products[0],products[0]];await load();assert.equal(await page.locator('#product-selectors').evaluate(el=>el.disabled),true);
  assert.deepEqual(errors,[]);

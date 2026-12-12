@@ -33,3 +33,35 @@
 .compare-table th { min-width: 9rem; }
 .compare-table td { min-width: 12rem; }
 .compare-page #nutrition-warning:not([hidden]) { margin-block: 1rem; font-weight: bold; }
+
+/* Keep removal targets readable and reachable when text is enlarged. */
+#selected-products { padding-inline-start: 1.5rem; }
+#selected-products li { margin-block: 0.75rem; }
+#selected-products li > span { overflow-wrap: anywhere; }
+.compare-page button {
+    min-height: 2.75rem;
+    min-width: 2.75rem;
+    max-width: 100%;
+    padding: 0.5rem 0.75rem;
+    border: 2px solid var(--jarm-green);
+    border-radius: 0.25rem;
+    background: var(--surface);
+    color: var(--jarm-green);
+    font: inherit;
+    font-weight: bold;
+    overflow-wrap: anywhere;
+    cursor: pointer;
+}
+#selected-products button { margin-inline-start: 0.75rem; }
+.compare-page button:hover { background: var(--jarm-light); }
+/* Row labels remain available while product columns scroll sideways. */
+.compare-table tbody th, .compare-table thead th:first-child {
+    position: sticky;
+    left: 0;
+    z-index: 1;
+}
+@media (max-width: 45rem) {
+    #selected-products button { display: block; margin: 0.5rem 0 0; }
+    /* Enlarged labels must not cover all values in a narrow table viewport. */
+    .compare-table tbody th, .compare-table thead th:first-child { position: static; }
+}

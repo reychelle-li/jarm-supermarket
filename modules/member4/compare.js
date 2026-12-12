@@ -5,6 +5,7 @@
     const selectors = Array.from(fieldset.querySelectorAll("select"));
     const status = document.getElementById("compare-status");
     const list = document.getElementById("selected-products");
+    const clearButton = document.getElementById("clear-comparison");
     const empty = document.getElementById("selection-empty");
     const results = document.getElementById("comparison-results");
     const head = document.getElementById("comparison-head");
@@ -118,7 +119,7 @@
             }
         }
 
-        function updateSelection(event) {
+        function updateSelection(event, actionMessage = "") {
             const changed = event?.target;
             let selectionError = "";
             if (changed && changed.value && (!byId.has(changed.value) || selectors.some(select =>
@@ -137,18 +138,37 @@
             list.replaceChildren();
             for (const product of selected) {
                 const item = document.createElement("li");
-                item.textContent = `${product.name} — ${price(product)} / ${text(product.size)}`;
+                const summary = document.createElement("span");
+                summary.textContent = `${product.name} — ${price(product)} / ${text(product.size)}`;
+                const removeButton = document.createElement("button");
+                removeButton.type = "button";
+                removeButton.textContent = "Remove";
+                removeButton.setAttribute("aria-label", `Remove ${product.name} from comparison`);
+                removeButton.addEventListener("click", () => {
+                    const slot = selectors.find(select => select.value === product.id);
+                    slot.value = "";
+                    updateSelection(undefined, `${product.name} removed. `);
+                    // The activated button no longer exists; return to its product slot.
+                    slot.focus();
+                });
+                item.append(summary, removeButton);
                 list.append(item);
             }
             list.hidden = ids.length === 0;
             empty.hidden = ids.length > 0;
+            clearButton.hidden = ids.length === 0;
             renderComparison(selected);
-            status.textContent = selectionError + (ids.length < 2
+            status.textContent = selectionError + actionMessage + (ids.length < 2
                 ? `${ids.length} of 3 products selected. Choose ${2 - ids.length} more to make a comparison.`
                 : `Comparing ${ids.length} products. The comparison table is below.`);
         }
 
         for (const select of selectors) select.addEventListener("change", updateSelection);
+        clearButton.addEventListener("click", () => {
+            for (const select of selectors) select.value = "";
+            updateSelection(undefined, "All products cleared. ");
+            selectors[0].focus();
+        });
         fieldset.disabled = false;
         updateSelection();
     } catch (error) {

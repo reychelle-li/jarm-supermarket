@@ -29,6 +29,17 @@ The schedule labels this milestone Day 2 (planned for 12 December). Implementati
 - Visual evidence: `evidence/day2-comparison.png`, captured from the real catalogue with P001/P002/P009; main area inspected for readable table headings, values and mixed-basis warning. This screenshot excludes the shared header/footer and is not a full-page accessibility report.
 - Still pending: WAVE (no extension/report available in this automated session), screen-reader checks, full manual keyboard/zoom evaluation, shared footer remediation by its owners, and teammate integration agreements. No automated-tool score or WCAG conformance claim is made.
 
+## 12 December 2026 — Day 3 milestone progressed early
+
+- Added per-product Remove buttons with product-specific accessible names, and Clear all products. Controls use native buttons with at least 44px height and wrap at enlarged text sizes.
+- Removing a product empties its original selector without shifting other slots; focus returns to that selector because the activated button is removed. Clear-all resets every selector and returns focus to Product 1. Both actions update the existing status region and release disabled duplicate options.
+- Retained the native comparison table and added sticky row labels on wider screens. Initial regression testing found that sticky labels covered the last product at 320px and 200% root font size. Disabled sticky positioning at narrow widths; retest passed, with all cells reachable by horizontal scrolling.
+- Browser verification PASS: prior Day 2 scenarios plus removal from all three slots, Enter/Space activation, table 3→2→1/0 transitions, status text, clear-all from non-first slots, focus recovery, subsequent Tab navigation, button height and layouts at 320/768/1280px with 100%/200% root font size. All assertions passed in headless Chrome 159.0.8154.59; no uncaught browser errors.
+- Text enlargement is simulated with root font size. These checks do not constitute an actual browser zoom or full screen-reader test. Main content reflow is checked separately from the shared footer, whose existing issues remain.
+- Visual inspection: `evidence/day3-desktop.png` and `evidence/day3-mobile.png` show main content, including Remove/Clear controls and a three-product table. Narrow table columns extend inside the scroll area as intended. The existing `day2-comparison.png` preserves the earlier interface.
+- Evaluation details and verified W3C guidance are in `evidence/DAY3_ACCESSIBILITY_CHECKS.md`. WAVE, screen reader announcements, actual browser zoom and integration checks remain pending.
+- `node --check` and `git diff --check` passed. All work is dated when actually performed; no backdating.
+
 ## Report outline and source collection
 
 1. Overview: supermarket users, comparison needs and Member 4 responsibilities.
